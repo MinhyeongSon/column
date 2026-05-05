@@ -1,0 +1,91 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[코딩테스트] 다항식 더하기</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[코딩테스트] 다항식 더하기</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/Algorithm</p>
+                                    <p class="date">2023-05-17 14:58:09</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p data-ke-size="size16">오랜만에 위기를 맞았다..&nbsp;</p>
+<p data-ke-size="size16">술술 잘풀어나갔는데, 며칠 안풀었다고 그냥 자바스크립트 문법이 기억이 안나버림..(사실 뭐써야할지 감도 못잡음..)</p>
+<p data-ke-size="size16">위기를 맞은 문제는 다항식 더하기라고 프로그래머스 lv.0문제 중에 정답률이 낮은 편에 속하는건데&nbsp;</p>
+<p data-ke-size="size16">이제 이런거 밖에 안남아서 진짜 큰일이다. 꾸준히 해야겠다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">문제 설명</p>
+<p data-ke-size="size16"><span style="color: #000000; text-align: left;">한 개 이상의 항의 합으로 이루어진 식을 다항식이라고 합니다. 다항식을 계산할 때는 동류항끼리 계산해 정리합니다. 덧셈으로 이루어진 다항식</span><span style="color: #000000; text-align: left;">&nbsp;</span><span style="color: #000000; text-align: left;">polynomial이 매개변수로 주어질 때, 동류항끼리 더한 결괏값을 문자열로 return 하도록 solution 함수를 완성해보세요. 같은 식이라면 가장 짧은 수식을 return 합니다.</span></p>
+<hr data-ke-style="style1" />
+<p data-ke-size="size16"><span style="color: #000000; text-align: left;">제한사항</span></p>
+<ul style="list-style-type: disc; color: #000000;" data-ke-list-type="disc">
+<li style="list-style-type: inherit; color: #000000;">0 &lt;&nbsp;polynomial에 있는 수 &lt; 100</li>
+<li style="list-style-type: inherit; color: #000000;">polynomial에 변수는 'x'만 존재합니다.</li>
+<li style="list-style-type: inherit; color: #000000;">polynomial은 양의 정수, 공백, &lsquo;x&rsquo;, &lsquo;+'로 이루어져 있습니다.</li>
+<li style="list-style-type: inherit; color: #000000;">항과 연산기호 사이에는 항상 공백이 존재합니다.</li>
+<li style="list-style-type: inherit; color: #000000;">공백은 연속되지 않으며 시작이나 끝에는 공백이 없습니다.</li>
+<li style="list-style-type: inherit; color: #000000;">하나의 항에서 변수가 숫자 앞에 오는 경우는 없습니다.</li>
+<li style="list-style-type: inherit; color: #000000;">" + 3xx + + x7 + "와 같은 잘못된 입력은 주어지지 않습니다.</li>
+<li style="list-style-type: inherit; color: #000000;">0으로 시작하는 수는 없습니다.</li>
+<li style="list-style-type: inherit; color: #000000;">문자와 숫자 사이의 곱하기는 생략합니다.</li>
+<li style="list-style-type: inherit; color: #000000;">polynomial에는 일차 항과 상수항만 존재합니다.</li>
+<li style="list-style-type: inherit; color: #000000;">계수 1은 생략합니다.</li>
+<li style="list-style-type: inherit; color: #000000;">결괏값에 상수항은 마지막에 둡니다.</li>
+<li style="list-style-type: inherit; color: #000000;">0 &lt;&nbsp;polynomial의 길이 &lt; 50</li>
+</ul>
+<p data-ke-size="size16">&nbsp;</p>
+<pre id="code_1684302975537" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>function solution(polynomial) {
+  const arr = polynomial.split(" + ");
+
+  let xNum = 0;
+  let num = 0;
+
+  arr.forEach((n) =&gt; {
+    if (n.includes("x")) {
+      const strVal = n.replace("x", "") || "1";  // 여기가 문제였다. replace 생각도 못함.
+      xNum += parseInt(strVal, 10);
+    } else {
+
+      num += parseInt(n);
+    }
+  });
+
+  let answer = [];
+
+  if (xNum) answer.push(`${xNum === 1 ? "" : xNum}x`);
+  if (num) answer.push(num);
+  return answer.join(" + ");
+}</code></pre>
+<p data-ke-size="size16">계속 배열로 쪼개기만 해놓고, x를 없애서 더하려고 했는데, 그러자니&nbsp; 1x로 치환도 못하고,&nbsp;</p>
+<p data-ke-size="size16">그냥 멍청하게 아 왜 안돼. 만 하다가 찾은 답을 보니 허무하더라...&nbsp;</p>
+<p data-ke-size="size16">코테 진짜 꾸준히 해야곘다..</p>
+<p data-ke-size="size16">벼락치기론 절대 해낼수가 없어...</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            #자바스크립트 #js #코테 #프로그래머스 #LV0 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

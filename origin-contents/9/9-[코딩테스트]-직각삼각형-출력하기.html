@@ -1,0 +1,103 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[코딩테스트] 직각삼각형 출력하기</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[코딩테스트] 직각삼각형 출력하기</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/Algorithm</p>
+                                    <p class="date">2023-04-14 13:54:35</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p data-ke-size="size16">하다가 정말 어려웠던 것만 블로그에 글을 남길 생각이었는데 벌써 세개째 쓰고 있다.&nbsp;</p>
+<p data-ke-size="size16">이건 로직 자체가 어려운건 아닌데 기본 코드 세팅이 롸..? 하게 만드는 상태라 기록해두려고 한다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16"><b>문제 : 직각삼각형 출력하기</b></p>
+<p data-ke-size="size16"><b>문제 설명</b></p>
+<div style="color: #b2c0cc; text-align: left;">
+<p style="color: #000000;" data-ke-size="size16">"*"의 높이와 너비를 1이라고 했을 때, "*"을 이용해 직각 이등변 삼각형을 그리려고합니다. 정수 n 이 주어지면 높이와 너비가 n 인 직각 이등변 삼각형을 출력하도록 코드를 작성해보세요.</p>
+<hr contenteditable="false" data-ke-type="horizontalRule" data-ke-style="style5" />제한사항
+<ul style="list-style-type: disc; color: #000000;" data-ke-list-type="disc">
+<li style="list-style-type: inherit; color: #000000;">1 &le;<span>&nbsp;</span>n<span>&nbsp;</span>&le; 10</li>
+</ul>
+</div>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<pre id="code_1681447523454" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>const readline = require('readline');
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+let input = [];
+
+rl.on('line', function (line) {
+    input = line.split(' ');
+}).on('close', function () {
+    console.log(Number(input[0]));
+});</code></pre>
+<p data-ke-size="size16">▲ 문제 풀기 전에 제시되는 코드</p>
+<p data-ke-size="size16">처음 보면 뭔가 싶다. 음? require가 있네..? 난 require 번들러 관련 config 파일에서만 본 것 같은데...</p>
+<p data-ke-size="size16">그래서 어디에 코드를 작성하란건지 감도 안잡히는 상태에서 라인이라는 녀석이 신경쓰였다.&nbsp;</p>
+<p data-ke-size="size16">어쨌든 위의 코드는 필요로 하는 인터페이스 받아오는걸로 이해하겠고, 그럼 line이 n을 제시하는건가 보다.&nbsp;</p>
+<p data-ke-size="size16">라고 생각하며 아무것도 안한 채로 코드실행 눌러보니 역시나 콘솔에 숫자가 찍힌다.&nbsp;</p>
+<p data-ke-size="size16">그럼 저아래로 별찍어주는 코드만 작성하면 되겠거니 하면서 코드 작성했다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<pre id="code_1681447887965" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>const readline = require('readline');
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+let input = [];
+
+rl.on('line', function (line) {
+    input = line.split(' ');
+}).on('close', function () {
+    const n = Number(input[0]);
+    let line = 1;
+    while (line &lt;= n) {
+        let repeat = 0;
+        let starStr = '';
+        while(repeat &lt; line) {
+            repeat = repeat + 1;
+            starStr = starStr + '*'
+        }
+        line = line + 1;
+        console.log(starStr);
+    }
+});</code></pre>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">line의 크기를 n에 도달할때까지 키우면서 가로로 line 개수만큼 별찍는 코드다.</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">이 문제 보고나니까 미지의 세계에 대한 두려움만 극복하면 뭐가 됐든 할 수 있다는 느낌이 든다.&nbsp;</p>
+<p data-ke-size="size16">질문이나 이런데 보니까 대부분 저 처음 코드 보고 멘붕 오는 것 같던데 코테 준비하는 사람들 모두 어떻게든 넘어설 수 있으면 좋겠다.&nbsp;</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            #javascript #코딩테스트 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[코딩테스트] 옹알이</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[코딩테스트] 옹알이</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/Algorithm</p>
+                                    <p class="date">2023-05-22 11:39:50</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p data-ke-size="size16">내가 너무 어렵게 생각하나보다. 그냥 심플하게 풀수 있는 문제도&nbsp;</p>
+<p data-ke-size="size16">괜히 꼬다가 문제 못품. 과하게 생각하지 말아야겠다...</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16"><b>문제 설명</b></p>
+<p data-ke-size="size16">머쓱이는 태어난 지 6개월 된 조카를 돌보고 있습니다. 조카는 아직 "aya", "ye", "woo", "ma" 네 가지 발음을 최대 한 번씩 사용해 조합한(이어 붙인) 발음밖에 하지 못합니다. 문자열 배열<span>&nbsp;</span>babbling이 매개변수로 주어질 때, 머쓱이의 조카가 발음할 수 있는 단어의 개수를 return하도록 solution 함수를 완성해주세요.</p>
+<hr data-ke-style="style1" />
+<p data-ke-size="size16"><b><span style="color: #b2c0cc; text-align: left;">제한사항</span></b></p>
+<ul style="list-style-type: disc; color: #000000;" data-ke-list-type="disc">
+<li style="list-style-type: inherit; color: #000000;">1 &le;<span>&nbsp;</span>babbling의 길이 &le; 100</li>
+<li style="list-style-type: inherit; color: #000000;">1 &le;<span>&nbsp;</span>babbling[i]의 길이 &le; 15</li>
+<li style="list-style-type: inherit; color: #000000;">babbling의 각 문자열에서 "aya", "ye", "woo", "ma"는 각각 최대 한 번씩만 등장합니다.
+<ul style="list-style-type: disc; color: #000000;" data-ke-list-type="disc">
+<li style="list-style-type: inherit; color: #000000;">즉, 각 문자열의 가능한 모든 부분 문자열 중에서 "aya", "ye", "woo", "ma"가 한 번씩만 등장합니다.</li>
+</ul>
+</li>
+<li style="list-style-type: inherit; color: #000000;">문자열은 알파벳 소문자로만 이루어져 있습니다.</li>
+</ul>
+<p data-ke-size="size16">&nbsp;</p>
+<pre id="code_1684723122559" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>function solution(babbling) {
+  var answer = 0;
+  let can = ["aya", "ye", "woo", "ma"];
+
+  for (let i in babbling) {
+    let init = babbling[i];
+
+    for (let j in can) {
+      if (babbling[i].includes(can[j])) {
+        init = init.replace(can[j], "X");  // 할 수 있는 단어는 X로 치환
+      }
+    }
+
+    init = init.replace(/X/gi, "");  // X를 모두 공백으로 치환하고 나서
+    if (init.length === 0) {  // 공백이 되면 answer에 추가
+      answer += 1;
+    }
+  }
+  return answer;
+}</code></pre>
+<p data-ke-size="size16"><a href="https://velog.io/@me-hana/JS%EB%A1%9C-%EC%BD%94%EB%94%A9%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%80%EB%B9%84%ED%95%98%EA%B8%B0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-%EC%98%B9%EC%95%8C%EC%9D%B4-1-Javascript" target="_blank" rel="noopener">https://velog.io/@me-hana/JS%EB%A1%9C-%EC%BD%94%EB%94%A9%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%80%EB%B9%84%ED%95%98%EA%B8%B0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-%EC%98%B9%EC%95%8C%EC%9D%B4-1-Javascript</a></p>
+<figure id="og_1684723183640" contenteditable="false" data-ke-type="opengraph" data-ke-align="alignCenter" data-og-type="article" data-og-title="[프로그래머스 LV.0] (Javascript) 옹알이 (1)" data-og-description="프로그래머스 - 옹알이 (1)를 Javascript를 사용해 풀어보자." data-og-host="velog.io" data-og-source-url="https://velog.io/@me-hana/JS%EB%A1%9C-%EC%BD%94%EB%94%A9%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%80%EB%B9%84%ED%95%98%EA%B8%B0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-%EC%98%B9%EC%95%8C%EC%9D%B4-1-Javascript" data-og-url="https://velog.io/@me-hana/JS로-코딩테스트-준비하기-프로그래머스-LV.0-옹알이-1-Javascript" data-og-image="https://scrap.kakaocdn.net/dn/qoEzx/hySG1FDQlN/OkJGkmVKoKWDDYsDErfdp0/img.png?width=950&amp;height=500&amp;face=0_0_950_500,https://scrap.kakaocdn.net/dn/ejbPdo/hySHeY5ADq/nBnCOcMD2Na8Ki3k0v0Pok/img.jpg?width=460&amp;height=460&amp;face=0_0_460_460"><a href="https://velog.io/@me-hana/JS%EB%A1%9C-%EC%BD%94%EB%94%A9%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%80%EB%B9%84%ED%95%98%EA%B8%B0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-%EC%98%B9%EC%95%8C%EC%9D%B4-1-Javascript" target="_blank" rel="noopener" data-source-url="https://velog.io/@me-hana/JS%EB%A1%9C-%EC%BD%94%EB%94%A9%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%A4%80%EB%B9%84%ED%95%98%EA%B8%B0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-%EC%98%B9%EC%95%8C%EC%9D%B4-1-Javascript">
+<div class="og-image" style="background-image: url('https://scrap.kakaocdn.net/dn/qoEzx/hySG1FDQlN/OkJGkmVKoKWDDYsDErfdp0/img.png?width=950&amp;height=500&amp;face=0_0_950_500,https://scrap.kakaocdn.net/dn/ejbPdo/hySHeY5ADq/nBnCOcMD2Na8Ki3k0v0Pok/img.jpg?width=460&amp;height=460&amp;face=0_0_460_460');">&nbsp;</div>
+<div class="og-text">
+<p class="og-title" data-ke-size="size16">[프로그래머스 LV.0] (Javascript) 옹알이 (1)</p>
+<p class="og-desc" data-ke-size="size16">프로그래머스 - 옹알이 (1)를 Javascript를 사용해 풀어보자.</p>
+<p class="og-host" data-ke-size="size16">velog.io</p>
+</div>
+</a></figure>
+<p data-ke-size="size16">&nbsp;</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

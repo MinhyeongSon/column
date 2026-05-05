@@ -1,0 +1,57 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[JavaScript] Wrapper Object</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[JavaScript] Wrapper Object</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/JavaScript</p>
+                                    <p class="date">2023-07-13 18:07:21</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p><figure class="imageblock alignCenter" width="530" height="297" >
+    <span data-lightbox="lightbox">
+        <img src="./img/img.png" width="530" height="297"  />
+    </span>
+    <figcaption></figcaption>
+</figure></p>
+<p data-ke-size="size16">이번에 살펴볼 이야기는 Wrapper Object인데, 이건 솔직히 내용이 많지 않을 것 같다. 근데 굳이 설명하는 이유는 알고 있으면 나중에 나올 얘기들에도 어쨌든 바로 떠올릴 수 있기 때문인거라, 짧게 정리하고 넘어가도록 하겠다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20"><b>Wrapper Object (래퍼 객체)</b></h4>
+<p data-ke-size="size16">Wrapper 객체가 뭔지 설명하기 전에, 원시타입에 대한 이야기를 할건데, 기본적으로 Object.prototype을 상속하고 있는 모든 객체들은 생성자를 통한 객체 생성을 할 수가 있다. 근데 원시타입은 Object가 없는데 어떻게 생성자를 통한 객체 생성이 가능한지 의문이 들거다. 예를 들면 아래와 같은 코드들임.</p>
+<pre id="code_1689239025086" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>const str = new String();
+const num = new Number();
+const bool  = new Boolean();</code></pre>
+<p data-ke-size="size16">어떻게 이런 일이 있을 수 있을까?&nbsp;</p>
+<p data-ke-size="size16">이 해답이 바로 Wrapper 객체에 존재한다. JavaScript의 모든 데이터 타입들은 리터럴로 선언하든, new를 사용해 생성자로 선언하든 내부적으로 Wrapper 객체가 감싼 뒤 객체를 만들어주고 사라진다. 또한, 이 Wrapper 객체가 string, number, boolean 타입에 사용할 수 있는 각종 메서드들을 안고 있는데, 이 메서드들을 사용할 때 역시 Wrapper 객체가 나타나서 메서드를 실행시켜주게 되는 것이다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

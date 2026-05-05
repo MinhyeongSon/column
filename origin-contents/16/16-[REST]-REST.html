@@ -1,0 +1,73 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[REST] REST</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[REST] REST</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/Basic</p>
+                                    <p class="date">2023-04-26 17:44:58</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p><figure class="imageblock alignCenter" >
+    <span data-lightbox="lightbox">
+        <img src="./img/uADF8uB9BC1.png"  />
+    </span>
+    <figcaption></figcaption>
+</figure></p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">일단 서두에 하고 싶은 얘기가 있다.&nbsp;</p>
+<p data-ke-size="size16">REST API의 목적 상 나름 쉽게 설명하려고 애썼을 것 같긴한데..</p>
+<p data-ke-size="size16">이해가 잘 안간다. 왜냐? 우리나라 사람들 특이 영어로 아무리 쉽게 써놔도 어렵게 번역한다는 것이니까..</p>
+<p data-ke-size="size16">대학에서 전공서적으로 번역판, 원서 둘 다 써본 사람이라면 이해할 것이다.&nbsp;</p>
+<p data-ke-size="size16">오히려 원서의 용어들이 훨씬 잘 와닿을 때가 많다.&nbsp;</p>
+<p data-ke-size="size16">REST 도 말이 어려운데다 줄여놔서 그렇지. 당장 개발할 때 필요한 수준의 개념을 정립하려면 그렇게 어렵지 않다고 본다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">1. REST란?</p>
+<p data-ke-size="size16">오늘도 사전적 정의 부터 먼저 가져와봤다.&nbsp;</p>
+<blockquote data-ke-style="style3">"REST는 Representational State Transfer의 약자로 <br />자원(Resource)을 이름으로 구분하여 자원의 상태를 주고 받는 모든 것"</blockquote>
+<p data-ke-size="size16"><span style="letter-spacing: 0px;">대부분 어딜 가도 이렇게 설명하고 있는데, 상당히 추상적이고 어렵다.&nbsp;</span></p>
+<p data-ke-size="size16">쉽게 설명하면, 자원이 뭔지부터 풀어봐야한다. 우리가 소프트웨어를 만들 때 자원에 해당하는 것이 무엇이 있을까?</p>
+<p data-ke-size="size16">API로 넘길 수 있는 것들은 모조리 자원이라고 생각하면 된다.&nbsp;</p>
+<p data-ke-size="size16">DB에 저장된 데이터, 문서, 그림 등등 이게 전부 Resource다.</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">근데 소프트웨어를 사용하는 사람도 많아지고 개발하는 사람도 많아지면서 이게 다 자원이름 같은걸 자기맘대로 만들어 제끼고 이런 저런 형태로 아무 그릇에나 담아서 데이터 날리고 이러니까, 저 Resource의 흐름을 이해하기가 힘들어진 것이다. 그래서 (위키에 따르면) 로이 필딩이라는 아저씨가 자기 논문에 "이렇게 규칙 좀 정하고 쓰자." 라면서 REST 라는 용어를 쓰기 시작했는데 이게 널리널리 퍼지고 대중화 된 것이다. (저 아저씨가 총대맨거라고 생각한다.)</p>
+<p data-ke-size="size16">그래서 하여튼 정해진 규칙은 이렇다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16"><span style="text-align: left;">HTTP URI(Uniform Resource Identifier)을 통해 자원(Resource)을 명시하고, HTTP Method(POST, GET, PUT, DELETE)를 통해 해당 자원에 대한 CRUD Operation을 적용하는 것</span></p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16"><span style="text-align: left;">주소에 어떤 자원이 왔다갔다 할건지 그 자원의 이름을 명시해주고, 정해진 HTTP Method를 사용해서만 CRUD하자 라는 뜻이 된다. </span><span style="text-align: left;">이런 규칙에 따라 만들어진 구조가 REST가 된다.&nbsp;</span></p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16"><span style="text-align: left;">(REST의 특징을 얘기하고 싶은데 HTTP protocol에 대한 이야기가 필요하니 잠시 보류해야겠다..</span></p>
+<p data-ke-size="size16"><span style="text-align: left;">저걸 알아야 뭔 말인지 이해가 가능하니까..)</span></p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">REST에 대해서 알아봤으니 다음 글에 REST API에 대한 이야기와 규칙을 이야기해보겠다.&nbsp;</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

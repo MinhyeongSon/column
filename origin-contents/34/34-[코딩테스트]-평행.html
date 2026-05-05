@@ -1,0 +1,103 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[코딩테스트] 평행</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[코딩테스트] 평행</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/Algorithm</p>
+                                    <p class="date">2023-05-22 11:25:18</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p data-ke-size="size16">실마리는 찾아도 풀지 못하는 나레기..</p>
+<p data-ke-size="size16">평행이면 선들의 기울기가 같을 경우라는거 까진 생각했는데,</p>
+<p data-ke-size="size16">1시간 내내 코드로 어캐 만들어낼지가 감이 안잡혀서 그냥 답봤다ㅠ&nbsp;</p>
+<p data-ke-size="size16">언젠가는 답 술술 나오면 좋겠다.. 제발..</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16"><b>문제 설명</b></p>
+<p data-ke-size="size16">점 네 개의 좌표를 담은 이차원 배열 &nbsp;dots가 다음과 같이 매개변수로 주어집니다.</p>
+<ul style="list-style-type: disc; color: #000000;" data-ke-list-type="disc">
+<li style="list-style-type: inherit; color: #000000;">[[x1, y1], [x2, y2], [x3, y3], [x4, y4]]</li>
+</ul>
+<p style="color: #000000;" data-ke-size="size16">주어진 네 개의 점을 두 개씩 이었을 때, 두 직선이 평행이 되는 경우가 있으면 1을 없으면 0을 return 하도록 solution 함수를 완성해보세요.</p>
+<hr data-ke-style="style1" />
+<p data-ke-size="size16"><span style="color: #000000;"><b><span style="text-align: left;">제한사항</span></b></span></p>
+<ul style="list-style-type: disc; color: #000000;" data-ke-list-type="disc">
+<li style="list-style-type: inherit; color: #000000;">dots의 길이 = 4</li>
+<li style="list-style-type: inherit; color: #000000;">dots의 원소는 [x, y] 형태이며 x, y는 정수입니다.
+<ul style="list-style-type: disc; color: #000000;" data-ke-list-type="disc">
+<li style="list-style-type: inherit; color: #000000;">0 &le;&nbsp;x, y &le; 100</li>
+</ul>
+</li>
+<li style="list-style-type: inherit; color: #000000;">서로 다른 두개 이상의 점이 겹치는 경우는 없습니다.</li>
+<li style="list-style-type: inherit; color: #000000;">두 직선이 겹치는 경우(일치하는 경우)에도 1을 return 해주세요.</li>
+<li style="list-style-type: inherit; color: #000000;">임의의 두 점을 이은 직선이 x축 또는 y축과 평행한 경우는 주어지지 않습니다.</li>
+</ul>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">풀이(퍼왔습니다.)</p>
+<p data-ke-size="size16">&nbsp;</p>
+<pre id="code_1684722259580" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>function solution(dots) {
+  var answer = 0;
+
+  function calculation(a, b, c, d) {
+    let abDiff, cdDiff;
+
+    abDiff = (b[1] - a[1]) / (b[0] - a[0]);
+    cdDiff = (d[1] - c[1]) / (d[0] - c[0]);
+
+    if (abDiff === cdDiff) {
+      answer += 1;
+    }
+  }
+
+  // 1-2, 3-4가 이어졌을 때
+  calculation(dots[0], dots[1], dots[2], dots[3]);
+
+  // 1-3, 2-4가 이어졌을 때
+  calculation(dots[0], dots[2], dots[1], dots[3]);
+
+  // 1-4, 2-3가 이어졌을 때
+  calculation(dots[0], dots[3], dots[1], dots[2]);
+
+  return answer &gt; 0 ? 1 : 0;
+}</code></pre>
+<p data-ke-size="size16"><a href="https://velog.io/@me-hana/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-Javascript-%ED%8F%89%ED%96%89" target="_blank" rel="noopener">https://velog.io/@me-hana/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-Javascript-%ED%8F%89%ED%96%89</a></p>
+<figure id="og_1684722295667" contenteditable="false" data-ke-type="opengraph" data-ke-align="alignCenter" data-og-type="article" data-og-title="[프로그래머스 LV.0] (Javascript) 평행" data-og-description="프로그래머스 - 평행을 Javascript로 풀어보자" data-og-host="velog.io" data-og-source-url="https://velog.io/@me-hana/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-Javascript-%ED%8F%89%ED%96%89" data-og-url="https://velog.io/@me-hana/프로그래머스-LV.0-Javascript-평행" data-og-image="https://scrap.kakaocdn.net/dn/djGexG/hySJloLYMO/5mQT8xkV4QXp2FBi9WbCoK/img.png?width=950&amp;height=500&amp;face=0_0_950_500,https://scrap.kakaocdn.net/dn/OjFoJ/hySJh7KrqR/7QR0CllfC7WL9kfVOKw4V0/img.jpg?width=460&amp;height=460&amp;face=0_0_460_460"><a href="https://velog.io/@me-hana/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-Javascript-%ED%8F%89%ED%96%89" target="_blank" rel="noopener" data-source-url="https://velog.io/@me-hana/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-Javascript-%ED%8F%89%ED%96%89">
+<div class="og-image" style="background-image: url('https://scrap.kakaocdn.net/dn/djGexG/hySJloLYMO/5mQT8xkV4QXp2FBi9WbCoK/img.png?width=950&amp;height=500&amp;face=0_0_950_500,https://scrap.kakaocdn.net/dn/OjFoJ/hySJh7KrqR/7QR0CllfC7WL9kfVOKw4V0/img.jpg?width=460&amp;height=460&amp;face=0_0_460_460');">&nbsp;</div>
+<div class="og-text">
+<p class="og-title" data-ke-size="size16">[프로그래머스 LV.0] (Javascript) 평행</p>
+<p class="og-desc" data-ke-size="size16">프로그래머스 - 평행을 Javascript로 풀어보자</p>
+<p class="og-host" data-ke-size="size16">velog.io</p>
+</div>
+</a></figure>
+<p data-ke-size="size16">&nbsp;</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            #js #평행 #코딩테스트 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

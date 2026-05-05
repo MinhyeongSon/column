@@ -1,0 +1,65 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[FRONT] DOM</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[FRONT] DOM</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/Basic</p>
+                                    <p class="date">2023-04-17 16:00:20</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p data-ke-size="size16">&nbsp;</p>
+<p><figure class="imageblock alignCenter" >
+    <span data-lightbox="lightbox">
+        <img src="./img/traversing.png"  />
+    </span>
+    <figcaption></figcaption>
+</figure></p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16"><b>1)&nbsp;사건의&nbsp;발단</b> <br />회사&nbsp;동료가&nbsp;질문을&nbsp;해왔다.&nbsp;그&nbsp;질문이&nbsp;뭐였냐&nbsp;하면, <br />현재&nbsp;우리가&nbsp;진행하는&nbsp;프로젝트&nbsp;상에서&nbsp;테이블을&nbsp;띄워주는&nbsp;library로&nbsp;AGgrid를&nbsp;사용하고&nbsp;있다.&nbsp; <br />근데&nbsp;이&nbsp;AG&nbsp;grid의&nbsp;함수들을&nbsp;사용하는&nbsp;방법이&nbsp;두가지다.&nbsp; <br />1번이&nbsp;gridRef를&nbsp;통해&nbsp;DOM&nbsp;자체를&nbsp;참조하여&nbsp;해당&nbsp;Grid&nbsp;DOM의&nbsp;API를&nbsp;끌어다쓰는&nbsp;방법이고 <br />2번이&nbsp;해당&nbsp;Grid&nbsp;DOM&nbsp;의&nbsp;gridApi&nbsp;자체를&nbsp;State에&nbsp;set해두고&nbsp;그&nbsp;State를&nbsp;사용하는&nbsp;방법이다.&nbsp; <br />여기서&nbsp;동료가&nbsp;모르곘다는&nbsp;부분은&nbsp;DOM&nbsp;이&nbsp;이해가&nbsp;가지&nbsp;않는다는&nbsp;것이었다.&nbsp; <br />그래서&nbsp;설명해준&nbsp;그대로&nbsp;블로그&nbsp;글도&nbsp;써두기로&nbsp;했다.&nbsp; <br /><br /><b>2)&nbsp;DOM이란?</b> <br />우리는&nbsp;사실&nbsp;DOM이라는&nbsp;말은&nbsp;진짜&nbsp;많이&nbsp;들어봤다.&nbsp; <br />React에&nbsp;대한&nbsp;내용을&nbsp;조금이라도&nbsp;들어봤다면&nbsp;Virtual&nbsp;DOM&nbsp;이라는&nbsp;용어를&nbsp;접하게&nbsp;되기&nbsp;때문이다.&nbsp; <br />하지만&nbsp;문제는&nbsp;React를&nbsp;처음&nbsp;사용하는&nbsp;사람은&nbsp;둘째치고&nbsp;Front&nbsp;코드&nbsp;자체를&nbsp;아예&nbsp;처음&nbsp;작성해본&nbsp;사람이라면&nbsp;당연히&nbsp;모를&nbsp;법하다는&nbsp;것이다.&nbsp; <br /><br />DOM&nbsp;은&nbsp;Document&nbsp;Object&nbsp;Model의&nbsp;줄임말이다.&nbsp;</p>
+<p data-ke-size="size16">사전적인 정의는 <b>&nbsp;"<i>XML / HTML에 접근하기 위한 일종의 인터페이스"</i></b></p>
+<p data-ke-size="size16">위의 인터페이스 같은 말은 아예 모르는 사람들에겐 어지러울 뿐이니 처음 아무것도 모르던 나의 이해방식대로 설명하겠다.<br />문서 객체 모델 이라는 말로 내가 처음 해석했던 의미는 화면에 뿌려지는 요소(객체)들을 문서의 형태로 표현하는 모델이었다.&nbsp;자&nbsp;조금&nbsp;더&nbsp;이해하기&nbsp;쉽게&nbsp;설명해보자.&nbsp; <br /><br />웹&nbsp;어플리케이션&nbsp;개발에&nbsp;있어서&nbsp;우리가&nbsp;화면에&nbsp;동적으로&nbsp;사용자와&nbsp;상호작용하는&nbsp;UI를&nbsp;보여주기&nbsp;위해서는&nbsp;세가지의&nbsp;요소가&nbsp;필요하다.&nbsp;HTML,&nbsp;CSS,&nbsp;JavaScript <br />그럼&nbsp;여기서&nbsp;위의&nbsp;정의에&nbsp;가장&nbsp;부합할&nbsp;것&nbsp;같은&nbsp;것이&nbsp;뭘까?&nbsp; <br />바로&nbsp;HTML이다.&nbsp;HTML은&nbsp;하나의&nbsp;문서의&nbsp;형태를&nbsp;띄고&nbsp;있고,&nbsp;&lt;body&gt;태그&nbsp;내에서&nbsp;화면의&nbsp;뿌려지는&nbsp;요소들을&nbsp;정의하는&nbsp;역할을&nbsp;한다.&nbsp; <br />그리고&nbsp;이&nbsp;HTML로&nbsp;정의된&nbsp;요소들을&nbsp;CSS로&nbsp;보기좋게&nbsp;만들고,&nbsp;JS를&nbsp;통해&nbsp;상호작용하도록&nbsp;만드는&nbsp;것이다.&nbsp; <br /><br />그렇다면 아주 좁은 의미에서 DOM === HTML의 &lt;body&gt;태그가 포함하고 있는 요소들,&nbsp;그 요소들에게 접근하기 위한 수단이라고 말할 수 있겠다.</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">더 쉬운 이해를 위해서 간단한 코드를 작성해 콘솔에 찍어보는 방법이 있는데, DOM을 확인하기 위해서 특정 HTML 요소를 가져와보도록 하자.&nbsp;</p>
+<pre id="code_1687856547268" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>const title = document.querySelector('#title');
+console.dir(title)</code></pre>
+<p data-ke-size="size16">예를 들어 위의 코드처럼 title이라는 id 가 지정 되어있는 HTML 요소를 불러왔다고 가정해보자. 그리고 요소를 Object 형식으로 찍어주는 console.dir() 로 확인 해보면,</p>
+<p><figure class="imageblock alignCenter" >
+    <span data-lightbox="lightbox">
+        <img src="./img/스크린샷 2023-06-27 오후 6.05.45.png"  />
+    </span>
+    <figcaption></figcaption>
+</figure></p>
+<p data-ke-size="size16">콘솔에 이런 식으로 DOM을 확인할 수 있다.</p>
+<p data-ke-size="size16"><br /><b>3)&nbsp;DOM을&nbsp;제어한다?</b> <br />그럼&nbsp;이&nbsp;DOM을&nbsp;제어한다는&nbsp;의미도&nbsp;이해하기가&nbsp;쉬워진다.&nbsp; <br />DOM에&nbsp;정의&nbsp;되어있는&nbsp;요소들을&nbsp;보여줄지&nbsp;안보여줄지,&nbsp;원하는&nbsp;데이터가&nbsp;들어있는&nbsp;시점까지&nbsp;어떻게&nbsp;이동시켜줄지&nbsp;등등 <br />이러한&nbsp;행위들&nbsp;모두가&nbsp;DOM&nbsp;을&nbsp;제어한다는&nbsp;영역에&nbsp;들어가&nbsp;있는&nbsp;것이다.&nbsp; <br />대표적인&nbsp;예시로&nbsp;들&nbsp;수&nbsp;있는&nbsp;것이&nbsp;국비지원학원에서&nbsp;갓&nbsp;나온&nbsp;친구들도&nbsp;알고&nbsp;있는&nbsp;"getElementById"&nbsp;이다.&nbsp; <br />특정&nbsp;태그의&nbsp;id값을&nbsp;통해&nbsp;DOM을&nbsp;지정하고&nbsp;그&nbsp;요소를&nbsp;변수에&nbsp;담아&nbsp;여러가지&nbsp;동작을&nbsp;하도록&nbsp;만들어&nbsp;봤을&nbsp;테니&nbsp;말이다.&nbsp; <br /><br /><b>4)&nbsp;최초의&nbsp;질문으로&nbsp;돌아가서</b> <br />그렇다면&nbsp;앞선&nbsp;저&nbsp;GridApi를&nbsp;사용하는&nbsp;것에&nbsp;대한&nbsp;궁금증을&nbsp;해결해낼&nbsp;수&nbsp;있다.&nbsp; <br />사실&nbsp;두가지&nbsp;방법&nbsp;모두&nbsp;DOM에&nbsp;접근하는&nbsp;것은&nbsp;맞다.&nbsp;Ref를&nbsp;사용해서&nbsp;DOM에&nbsp;접근하게&nbsp;되면&nbsp;API뿐만&nbsp;아니라&nbsp; <br />해당&nbsp;Grid&nbsp;DOM이&nbsp;지니고&nbsp;있는&nbsp;모든&nbsp;요소들을&nbsp;확인&nbsp;할&nbsp;수&nbsp;있을&nbsp;것이다.&nbsp;하지만&nbsp;State에&nbsp;API를&nbsp;Set해주는&nbsp;방식은&nbsp; <br />DOM에&nbsp;접근을&nbsp;하되,&nbsp;API만을&nbsp;State에&nbsp;담아주도록&nbsp;하여&nbsp;DOM의&nbsp;다른&nbsp;요소들은&nbsp;배제하고&nbsp;API만을&nbsp;확인&nbsp;할&nbsp;수&nbsp;있을&nbsp;것이다.&nbsp;</p>
+<p data-ke-size="size16">이런 부분에서 사용방법의 차이가 있는 것이다.</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

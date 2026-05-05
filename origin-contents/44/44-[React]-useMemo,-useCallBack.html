@@ -1,0 +1,69 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[React] useMemo, useCallBack</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[React] useMemo, useCallBack</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/React.js</p>
+                                    <p class="date">2023-06-01 14:32:19</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p><figure class="imageblock alignCenter" >
+    <span data-lightbox="lightbox">
+        <img src="./img/img.png"  />
+    </span>
+    <figcaption></figcaption>
+</figure></p>
+<p data-ke-size="size16">우리가 일반적인 함수의 형태로 컴포넌트에 함수를 선언하게 되면 해당 컴포넌트가 렌더링 될때 (lifeCycle에 따라서) <br />일반적인&nbsp;함수로&nbsp;선언된&nbsp;모든&nbsp;함수가&nbsp;새롭게&nbsp;렌더링이&nbsp;된다.&nbsp;이는&nbsp;사실상&nbsp;쓸데&nbsp;없는&nbsp;메모리를&nbsp;잡아먹는&nbsp;행위이고,&nbsp; <br />이런 문제를 해결하기 위한 방법으로 React에서는 결과값 하나를 리턴해야하는 것의 경우에는 useMemo, 특정한 동작자체를 리턴해야한다면 useCallBack를 사용해&nbsp;그&nbsp;메모리&nbsp;소모를&nbsp;줄이는&nbsp;방법이&nbsp;있다.&nbsp; <br /><br />대부분 구글링을 해봐도 콜백을 설명하는게 명확하지가 않고 진짜 애매모호하고 이해가 잘 안돼서 상당히 어려움을 겪었는데<span style="color: #9d9d9d;">(이런 이유로 그냥 콜백 안썼다.)</span> 콜백이라는&nbsp;개념&nbsp;자체를&nbsp;제대로&nbsp;이해하고,&nbsp;lifecycle에&nbsp;대한&nbsp;이해만&nbsp;명확하다면&nbsp;제대로&nbsp;사용할&nbsp;수&nbsp;있게&nbsp;된다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20"><b>Memoization</b></h4>
+<p data-ke-size="size16">이&nbsp;React의&nbsp;useMemo와&nbsp;useCallBack은&nbsp;메모이제이션이라는&nbsp;개념까지&nbsp;이해를&nbsp;해야하는데,&nbsp;단순하게&nbsp;설명해서&nbsp;이전에&nbsp;사용했던&nbsp;값을&nbsp;재사용한다고&nbsp;설명할&nbsp;수&nbsp;있다.&nbsp; <br />그러니까 해당 함수에서 사용되었던 값이나 함수들이 어떠한 변화도 없는데 새롭게 렌더링하고 만들어내야한다면 그건 메모리적으로 손해이기때문에&nbsp;그&nbsp;내용들을&nbsp;기억하고&nbsp;있다가&nbsp;다시&nbsp;재사용한다는의미라고&nbsp;보면&nbsp;된다.</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20"><b>useMemo</b></h4>
+<p data-ke-size="size16">useMemo는 useCallBack에 비하면 상당히 쉽게 이해할 수 있는데 그냥 이 useMemo에 넘겨준 함수가 연산하여 도출하는 값을 리턴해주는 훅이다보니, deps에도 어떤걸 넣어줘야할지 상당히 명확하게 감이 온다.&nbsp; 간단히 코드로 들여다보자.</p>
+<pre id="code_1685596977078" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>const [state, setState] = useState(1);
+const value = useMemo(() =&gt; {
+	return state + 1
+},[state])</code></pre>
+<p data-ke-size="size16">대충 이렇게 사용한다는 느낌이다. 이렇게 하면 state의 초기값이 1이고 setState를 하지 않았다는 가정하에 value의 값은 2가 될 것이다. 근데 state를 변경할때마다 결과 값이 달라지니까 그때마다 렌더링을 하도록 state를 deps에 걸어주고 새로운 값을 리턴해주도록 하는 것.</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20"><b>useCallBack</b></h4>
+<p data-ke-size="size16">useCallBack의 경우가 이제 정말 대부분 이해하기 힘들어하고 사용해도 제대로 동작하지 않는 경우가 허다한데,</p>
+<p data-ke-size="size16">이거도 제대로 이해만 하면 아무런 문제가 없다. 말그대로 Memo는 value를 리턴하고 있다는 것, CallBack은 CallBack함수로 넘겨준 함수를 리턴한다는 것. 이 차이인데 이것 조차도 모호한 사람들이 있을거다.&nbsp;</p>
+<p data-ke-size="size16">자&nbsp;그럼&nbsp;흔히&nbsp;useCallBack을&nbsp;처음&nbsp;썼을때&nbsp;발생하는&nbsp;상황을&nbsp;기준으로&nbsp;사용&nbsp;방법&nbsp;설명을&nbsp;하겠다.<b></b></p>
+<p data-ke-size="size16">&nbsp;</p>
+<blockquote data-ke-style="style3">최적화도 잘하고 최대한 효율적으로 메모리를 사용하는 멋진 개발자가 되겠단 꿈을 가진 나는 거국적으로다가 useCallBack을 쓰기 시작했다. 근데 <span style="background-color: #fcfcfc; text-align: left;">useCallBack</span>을 사용한 함수들을 이벤트에다가 붙여놓고 이벤트를 발생시켜도 전혀 동작을 하지 않는거임!&nbsp; 왜 동작하지 않는걸까?</blockquote>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">이유는 deps에 있다. 기본적으로 useMemo든 useCallBack이든 이 들은 deps에 의존한다. 즉, 기억할 함수를 전달해줘야하는데, deps에 아무것도 안넣어주면 함수가 만들어지지도 않는다는거임. <br />즉, 함수에서 사용되고 있는 값들이 변화하는 것을 감지하도록 정해두지 않으면, 그 콜백은 받은 함수가 없으니 리턴을 해주지 않는거고, 같은 말로 영원히 그 함수가 렌더링 되지 않는다는 뜻이되고, 그&nbsp;뜻은&nbsp;함수가&nbsp;만들어지지&nbsp;않았으니&nbsp;실행시킬&nbsp;함수가&nbsp;없다는게&nbsp;된다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">그러니 해당 함수가 렌더링 될 수 있는 상황을 만들어주고 useCallBack을 호출해야한다는 의미가 되겠다.</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

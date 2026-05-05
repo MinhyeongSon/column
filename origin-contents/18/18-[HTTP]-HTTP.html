@@ -1,0 +1,53 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[HTTP] HTTP</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[HTTP] HTTP</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/Basic</p>
+                                    <p class="date">2023-04-27 10:58:44</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p><figure class="imageblock alignCenter" width="572" height="296" >
+    <span data-lightbox="lightbox">
+        <img src="./img/img.png" width="572" height="296"  />
+    </span>
+    <figcaption></figcaption>
+</figure></p>
+<p data-ke-size="size16">REST 를 설명하려다보니 HTTP에 대한 설명이 필요한 것 같아서 정리해왔다.&nbsp;</p>
+<p data-ke-size="size16">블로그 제대로 쓰는 것도 쉽지 않구나..</p>
+<p data-ke-size="size16">시작해보자..</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p style="text-align: left;" data-ke-size="size16"><b>1.&nbsp;프로토콜...?</b> <br />HTTP란&nbsp;뭘까?&nbsp;HyperText&nbsp;Transfer&nbsp;Protocol의&nbsp;줄임말이다.&nbsp; <br />후벼파보니&nbsp;더&nbsp;알&nbsp;수&nbsp;없는&nbsp;말만&nbsp;있다.&nbsp; <br />일단&nbsp;프로토콜을&nbsp;사전에서&nbsp;찾아보면&nbsp;통신규약이다.&nbsp;더&nbsp;길긴한데,&nbsp;그냥&nbsp;축약하자.&nbsp;더&nbsp;다른&nbsp;의미&nbsp;없다.&nbsp; <br />뭐&nbsp;Transfer&nbsp;나&nbsp;Protocol&nbsp;같은&nbsp;경우는&nbsp;일반적인&nbsp;단어&nbsp;+&nbsp;앞에서&nbsp;설명하였음.&nbsp;으로&nbsp;퉁칠&nbsp;수&nbsp;있는데&nbsp;그럼&nbsp;HyperText는&nbsp;뭔가? <br />그냥&nbsp;대충&nbsp;말하면&nbsp;완전멋진초월텍스트다.&nbsp;기존의&nbsp;인류&nbsp;문명은&nbsp;책이라는&nbsp;문서양식를&nbsp;가지고&nbsp;있었다.&nbsp; <br />특정방향으로&nbsp;방향성을&nbsp;가지고&nbsp;선이&nbsp;이어지듯&nbsp;연결되는&nbsp;텍스트들의&nbsp;집합&nbsp;=&nbsp;책(선형적인&nbsp;텍스트)&nbsp;인&nbsp;것이다.&nbsp; <br />근데&nbsp;인터넷이&nbsp;등장하고,&nbsp;해당&nbsp;인터넷에서는&nbsp;이런&nbsp;선형&nbsp;Doc로&nbsp;구성할&nbsp;필요가&nbsp;없다.&nbsp;하이퍼링크도&nbsp;있고,&nbsp;쉽게쉽게&nbsp;다른&nbsp;Doc로&nbsp;넘어갈&nbsp;수&nbsp;있으니까 <br />이게&nbsp;비선형적인&nbsp;텍스트인&nbsp;것이다.&nbsp; <br />그래서&nbsp;기존에&nbsp;있던&nbsp;책과&nbsp;같은&nbsp;형태를&nbsp;초월한&nbsp;짱짱&nbsp;멋진&nbsp;텍스트&nbsp;라는&nbsp;의미에서&nbsp;hyperText라는&nbsp;이름을&nbsp;붙인거다. <br /><br />그러면&nbsp;이제&nbsp;해석이&nbsp;끝났다.&nbsp; <br /><i><b>"짱짱&nbsp;멋진&nbsp;텍스트들을&nbsp;아주&nbsp;효율적으로&nbsp;전달하기&nbsp;위한&nbsp;규칙"</b></i> <br /><br /><b>2.&nbsp;Stateless</b> <br />자&nbsp;그럼&nbsp;http가&nbsp;뭔지&nbsp;이제&nbsp;알았는데,&nbsp;얘의&nbsp;특징이&nbsp;Stateless(무상태)&nbsp;같은게&nbsp;있다.&nbsp; <br />이건&nbsp;설명만&nbsp;잘하면&nbsp;쉽다.&nbsp; <br />기본적으로&nbsp;http는&nbsp;server-client&nbsp;구조라는게&nbsp;전제로&nbsp;깔려있는데&nbsp;이것도&nbsp;역시&nbsp;HTTP의&nbsp;특징&nbsp;중&nbsp;하나다.&nbsp; <br />근데&nbsp;이&nbsp;서버클라이언트라는게&nbsp;자꾸&nbsp;컴퓨터랑&nbsp;연관지어서&nbsp;생각하니&nbsp;디게&nbsp;어렵게만&nbsp;들린다.&nbsp; <br />그냥&nbsp;컴퓨터라는건&nbsp;잊고,&nbsp;음식점으로&nbsp;빗대서&nbsp;생각해보자.&nbsp;server(종업원),&nbsp;client(고객)&nbsp;이라고&nbsp;생각해보자. <br />이&nbsp;두&nbsp;사람간의&nbsp;관계에선&nbsp;대화가&nbsp;발생한다. <br />고객이&nbsp;하는&nbsp;말은&nbsp;요청,&nbsp;종업원이&nbsp;하는&nbsp;말은&nbsp;응답이다.&nbsp; <br />이&nbsp;대화의&nbsp;규칙이&nbsp;프로토콜이라고&nbsp;생각하면&nbsp;된다.&nbsp; <br /><br />자&nbsp;그럼&nbsp;다시&nbsp;http로&nbsp;돌아가서, <br />근데&nbsp;이&nbsp;http의&nbsp;종업원은&nbsp;상당히&nbsp;멍청하다. <br />이&nbsp;대화를&nbsp;들어보자.&nbsp;</p>
+<blockquote data-ke-style="style3"><br />Client&nbsp;:&nbsp;"이&nbsp;음식은&nbsp;어떤건가요?" <br />Server&nbsp;:&nbsp;"이&nbsp;이러이러해서&nbsp;...&nbsp;음식입니다." <br />Client&nbsp;:&nbsp;"아&nbsp;그럼&nbsp;그거&nbsp;주세요." <br />Server&nbsp;:&nbsp;"예..?&nbsp;그게&nbsp;뭔데요?" <br /><br /></blockquote>
+<p data-ke-size="size16"><span style="text-align: left;">이게&nbsp;Stateless다.&nbsp;이전&nbsp;대화에서&nbsp;있었던&nbsp;존재는&nbsp;까맣게&nbsp;잊어버리는&nbsp;것이&nbsp;규칙이기&nbsp;때문에,&nbsp;</span><br /><span style="text-align: left;">애초에&nbsp;Client는&nbsp;Server가&nbsp;기억하고&nbsp;있을거란&nbsp;생각은&nbsp;갖다버리고&nbsp;"무슨무슨&nbsp;음식&nbsp;주세요."&nbsp;라며&nbsp;주문할&nbsp;때&nbsp;필요로&nbsp;하는&nbsp;내용들을&nbsp;제대로&nbsp;명시해서&nbsp;한꺼번에&nbsp;전달해주어야한다.&nbsp;</span><br /><br /><span style="text-align: left;">3.&nbsp;Connectionless</span><br /><span style="text-align: left;">자&nbsp;위에서&nbsp;첫번째&nbsp;두번째&nbsp;특징인&nbsp;server-Client,&nbsp;Stateless&nbsp;에&nbsp;대해서&nbsp;알아봤다.&nbsp;</span><br /><span style="text-align: left;">이번에&nbsp;Connectionless에&nbsp;대해서&nbsp;알아보자.&nbsp;</span><br /><span style="text-align: left;">이것도&nbsp;앞의&nbsp;예를&nbsp;생각하면&nbsp;쉽게&nbsp;이해할&nbsp;수&nbsp;있다.&nbsp;</span><br /><span style="text-align: left;">우리는&nbsp;식당에&nbsp;방문하면&nbsp;종업원과&nbsp;상시&nbsp;대화하고&nbsp;있는가?&nbsp;일반적으로&nbsp;그렇지&nbsp;않다.&nbsp;주문이&nbsp;끝나면&nbsp;음식을&nbsp;먹고&nbsp;계산하면서&nbsp;다시&nbsp;대화를&nbsp;한다.&nbsp;</span><br /><span style="text-align: left;">이게&nbsp;비연결성,&nbsp;Connectionless&nbsp;다.&nbsp;필요한&nbsp;요청과&nbsp;응답이&nbsp;끝나면&nbsp;그대로&nbsp;연결이&nbsp;끊어지는&nbsp;것.&nbsp;</span><br /><span style="text-align: left;">왜&nbsp;이런&nbsp;것이냐&nbsp;라고&nbsp;묻는다면,&nbsp;종업원&nbsp;입장이&nbsp;되어보자.&nbsp;알바를&nbsp;하고&nbsp;있는데,&nbsp;손님들이&nbsp;미쳐가지고&nbsp;계속&nbsp;나한테만&nbsp;말걸면&nbsp;내가&nbsp;상대할&nbsp;수&nbsp;있는&nbsp;손님의&nbsp;수에&nbsp;한계가&nbsp;생긴다.&nbsp;</span><br /><span style="text-align: left;">그래서&nbsp;그렇다.&nbsp;서버도&nbsp;마찬가지로&nbsp;다수의&nbsp;클라이언트들과&nbsp;연결을&nbsp;유지하고&nbsp;있으면&nbsp;부담이&nbsp;생기기&nbsp;때문에&nbsp;이런&nbsp;연결방식을&nbsp;채택하게&nbsp;된&nbsp;것이다.&nbsp;</span><br /><br /><br /><span style="text-align: left;">이제&nbsp;이거&nbsp;설명했으니&nbsp;REST&nbsp;특징도&nbsp;쓸&nbsp;수&nbsp;있겠다..&nbsp;</span></p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            #HTTP 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

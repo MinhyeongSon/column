@@ -1,0 +1,81 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[JavaScript] ASCII Code</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[JavaScript] ASCII Code</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/JavaScript</p>
+                                    <p class="date">2023-06-26 14:04:33</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p><figure class="imageblock alignCenter" width="514" height="288" >
+    <span data-lightbox="lightbox">
+        <img src="./img/img.png" width="514" height="288"  />
+    </span>
+    <figcaption></figcaption>
+</figure></p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">오늘은 코테 풀다가 생각나서 쓴다. ASCII 코드 쓰면 상당히 단순하게 풀릴 수 있는 문제들이 있는데, 일단 적어도 내주변에선 잘 떠올리지 않는 케이스가 많다보니 한번 남겨두면 도움이 되지 않을까 함.</p>
+<p data-ke-size="size16">일단 ASCII 코드가 뭔지부터 한 번 알아보자.</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20"><b>1. ASCII Code</b></h4>
+<p><figure class="imageblock alignCenter" >
+    <span data-lightbox="lightbox">
+        <img src="./img/img_1.png"  />
+    </span>
+    <figcaption></figcaption>
+</figure></p>
+<p data-ke-size="size16">일단 백날 설명하는거보다 한번 보는게 낫다고 생각해서 띄워봤는데, 이게 아스키코드표다.&nbsp;&nbsp;</p>
+<p data-ke-size="size16">저 10진수, 16진수, 문자들이 컴퓨터에게는 동일한거로 받아들여지는건데, 자세히 설명하면 8비트의 공간 안에서 많이 사용하게 되는 내용들을 미리 할당해놓은 거라고 생각하면 되겠다. (엄밀히 따지면 7비트긴함.)</p>
+<p data-ke-size="size16">물론 JavaScript에서만 쓰는거도 아니고 그냥 컴퓨터와 인간의 소통을 위한거라 어떤 언어든 동일한게 있다.&nbsp;</p>
+<p data-ke-size="size16">다 외워서 사용할 필요도 없고, 특정 텍스트를 숫자로 바꿔주거나, 그 역까지도 가능케 해주는 문법이 있기 때문에 잘 사용하면 편할 때가 많다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20"><b>2. JavaScript에서 ASCII Code 사용하기</b></h4>
+<p data-ke-size="size16"><b>1)&nbsp; 문자열 10진수로 치환</b></p>
+<pre id="code_1687755378139" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>const value = 'A'
+console.log(value.charCodeAt(0)); //65</code></pre>
+<p data-ke-size="size16">위 처럼, string.charCodeAt([위치(인덱스)]) 를 사용해주면 저 아스키코드표의 10진수를 뽑아낼 수 있다. 진법 치환은 아래글에서 다뤘으니 여기서 확인하면 되겠다.&nbsp;</p>
+<p data-ke-size="size16"><a href="https://openotadev.tistory.com/37" target="_blank" rel="noopener">2023.05.23 - [Dev/JavaScript] - [JavaScript] parseInt()</a></p>
+<figure id="og_1687755621430" contenteditable="false" data-ke-type="opengraph" data-ke-align="alignCenter" data-og-type="article" data-og-title="[JavaScript] parseInt()" data-og-description="코테 문제 풀다가 parseInt()의 제대로 된 사용법을 알게 돼서 작성한다. 일반적으로 parseInt()는 Number()와 같이 string 타입을 number 타입으로 변환시키는데 주로 사용하게 되는데, 이게 원래 용도가 진" data-og-host="openotadev.tistory.com" data-og-source-url="https://openotadev.tistory.com/37" data-og-url="https://openotadev.tistory.com/37" data-og-image="https://scrap.kakaocdn.net/dn/IMRqS/hyS6HzNmR4/ujDhPOadrH1c3rIkHEBzSk/img.png?width=300&amp;height=168&amp;face=0_0_300_168,https://scrap.kakaocdn.net/dn/bfiYig/hyS8zNGpzE/x2bsETG66uw2NkXeB5TSo1/img.png?width=300&amp;height=168&amp;face=0_0_300_168,https://scrap.kakaocdn.net/dn/eBLMB/hyS6BTVRoj/dZbqwnhctGIlyZ1cUCBq21/img.png?width=300&amp;height=168&amp;face=0_0_300_168"><a href="https://openotadev.tistory.com/37" target="_blank" rel="noopener" data-source-url="https://openotadev.tistory.com/37">
+<div class="og-image" style="background-image: url('https://scrap.kakaocdn.net/dn/IMRqS/hyS6HzNmR4/ujDhPOadrH1c3rIkHEBzSk/img.png?width=300&amp;height=168&amp;face=0_0_300_168,https://scrap.kakaocdn.net/dn/bfiYig/hyS8zNGpzE/x2bsETG66uw2NkXeB5TSo1/img.png?width=300&amp;height=168&amp;face=0_0_300_168,https://scrap.kakaocdn.net/dn/eBLMB/hyS6BTVRoj/dZbqwnhctGIlyZ1cUCBq21/img.png?width=300&amp;height=168&amp;face=0_0_300_168');">&nbsp;</div>
+<div class="og-text">
+<p class="og-title" data-ke-size="size16">[JavaScript] parseInt()</p>
+<p class="og-desc" data-ke-size="size16">코테 문제 풀다가 parseInt()의 제대로 된 사용법을 알게 돼서 작성한다. 일반적으로 parseInt()는 Number()와 같이 string 타입을 number 타입으로 변환시키는데 주로 사용하게 되는데, 이게 원래 용도가 진</p>
+<p class="og-host" data-ke-size="size16">openotadev.tistory.com</p>
+</div>
+</a></figure>
+<p data-ke-size="size16">2) 10진수를 문자열로 치환</p>
+<pre id="code_1687755712582" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>console.log(String.fromCharCode(65)) // 'A'</code></pre>
+<p data-ke-size="size16">요러케 하면 위에서 한 것과 거꾸로 하는게 가능하다. 그러니 대문자 A가 65인거 정도만 알고 있으면, 아스키코드를 자유롭게 활용할 수 있을 것이고, 코딩테스트 문제를 예로 들면, 'k'보다 앞에 있는 문자들은 'k'로 치환하라. 라는 문제도 편하게 풀 수 있다는 거임. 굳이 알파벳 다 배열에 넣어두고, index로 장난안쳐도 된단 얘기다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

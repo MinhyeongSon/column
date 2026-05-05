@@ -1,0 +1,75 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[코딩테스트]등수 매기기</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[코딩테스트]등수 매기기</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/Algorithm</p>
+                                    <p class="date">2023-04-14 10:08:39</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <pre id="code_1681434315587" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>sort((a,b) =&gt; b-a)</code></pre>
+<p data-ke-size="size16">어찌저찌 가고싶었던 회사의 서류에 합격하면서 부랴부랴 코테를 준비하기 시작했다.&nbsp;</p>
+<p data-ke-size="size16">당연히 남들은 한두달씩 열심히 풀어온걸 내가 이틀만에 끝낼리는 없지만 그래도 기왕 찾아온 기회니 최선을 다한다는 마음가짐으로 시작해보도록 하겠다.&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">막연히 어떻게 준비해야할지를 몰라서 프로그래머스에 올라와있는 문제를 풀어보았다.</p>
+<p data-ke-size="size16">언어는 당연히 할줄 아는게 JS 뿐이니 JS 로 선택했고, 제일 첫문제인 등수매기기 부터 풀어보자.</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16"><b>문제 : 등수매기기</b></p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">영어 점수와 수학 점수의 평균 점수를 기준으로 학생들의 등수를 매기려고 합니다. 영어 점수와 수학 점수를 담은 2차원 정수 배열<span>&nbsp;</span>score가 주어질 때, 영어 점수와 수학 점수의 평균을 기준으로 매긴 등수를 담은 배열을 return하도록 solution 함수를 완성해주세요.</p>
+<hr contenteditable="false" data-ke-type="horizontalRule" data-ke-style="style5" />
+<p data-ke-size="size16">제한사항</p>
+<ul style="list-style-type: disc; color: #b2c0cc; text-align: left;" data-ke-list-type="disc">
+<li style="list-style-type: inherit; color: #000000;">0 &le;<span>&nbsp;</span>score[0],<span>&nbsp;</span>score[1] &le; 100</li>
+<li style="list-style-type: inherit; color: #000000;">1 &le;<span>&nbsp;</span>score의 길이 &le; 10</li>
+<li style="list-style-type: inherit; color: #000000;">score의 원소 길이는 2입니다.</li>
+<li style="list-style-type: inherit; color: #000000;">score는 중복된 원소를 갖지 않습니다.</li>
+</ul>
+<p data-ke-size="size16">&nbsp;</p>
+<pre id="code_1681433891577" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>function solution(score) {
+// 1. 영어, 수학 문제의 평균 점수 배열에 담기
+    let avg = score.map(v =&gt; (v[0] + v[1])/2);
+// 2. avg 와 동일한 배열을 내림차순으로 정렬하여 담아두기
+    let sorted = avg.slice().sort((a,b) =&gt; b-a);
+// 3. avg의 배열의 요소를 sorted 배열안에서 찾아 해당 인덱스 값 + 1을 담은 배열 리턴
+    return avg.map(v =&gt; sorted.indexOf(v) + 1)
+}</code></pre>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">사실 &nbsp;내 힘으로 풀었다기 보단 조금 머리를 싸매고 씨름을 하던 중 다른 분들의 풀이를 보면서 공부를 했다.&nbsp;</p>
+<p data-ke-size="size16">애초에 CRUD하는 코드작성만 잔뜩 해봤지 이런 식으로 문제를 풀어본 경험이 없으니 못풀어도 기초부터 닦자는 느낌..</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">어쨌든 대부분은 이해를 했는데,</p>
+<p data-ke-size="size16">sort((a,b) =&gt; b-a) 부분이 도저히 이해가 안된다.&nbsp;</p>
+<p data-ke-size="size16">이 부분이 내림차순 정렬을 의미하고 b-a 를 a-b로 거꾸로 썼을때는 오름차순이라는데</p>
+<p data-ke-size="size16">어떤 부분에서 그런 의미가 되는 것인지 이해를 하지 못했다.&nbsp;</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            #javascript #코딩테스트 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

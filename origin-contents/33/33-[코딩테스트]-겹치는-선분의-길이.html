@@ -1,0 +1,104 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[코딩테스트] 겹치는 선분의 길이</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[코딩테스트] 겹치는 선분의 길이</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/Algorithm</p>
+                                    <p class="date">2023-05-22 10:49:03</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p data-ke-size="size16">정답률 내려가니까 그냥 맛이 갔다.&nbsp;</p>
+<p data-ke-size="size16">내 뇌에서 처리가 안된다. 솔루션 찾는 방향 자체가 떠오르지가 않는데 이거 진짜 어떻게 해야하지?</p>
+<p data-ke-size="size16">풀이 찾아보니까 배열에 선분 길이만큼 인덱스마다 1씩 더해주고 이게 2이상인 부분들 갯수 구하면 된다고 써둔걸 보니까 바로 아.. 그러네... 응용이 안된다 나는.. 라는 허탈함이 몰려와버린다. 주륵..</p>
+<p data-ke-size="size16">&nbsp;</p>
+<hr contenteditable="false" data-ke-type="horizontalRule" data-ke-style="style5" />
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">문제 설명</p>
+<p data-ke-size="size16">선분 3개가 평행하게 놓여 있습니다. 세 선분의 시작과 끝 좌표가 [[start, end], [start, end], [start, end]] 형태로 들어있는 2차원 배열<span>&nbsp;</span>lines가 매개변수로 주어질 때, 두 개 이상의 선분이 겹치는 부분의 길이를 return 하도록 solution 함수를 완성해보세요.</p>
+<p style="color: #000000;" data-ke-size="size16">lines가 [[0, 2], [-3, -1], [-2, 1]]일 때 그림으로 나타내면 다음과 같습니다.</p>
+<p><figure class="imageblock alignCenter" >
+    <span data-lightbox="lightbox">
+        <img src="./img/img.png"  />
+    </span>
+    <figcaption></figcaption>
+</figure></p>
+<p style="color: #000000;" data-ke-size="size16">선분이 두 개 이상 겹친 곳은 [-2, -1], [0, 1]로 길이 2만큼 겹쳐있습니다.</p>
+<hr data-ke-style="style1" />
+<p data-ke-size="size16"><span style="background-color: #263747; color: #b2c0cc; text-align: left;">제한사항</span></p>
+<ul style="list-style-type: disc; color: #000000;" data-ke-list-type="disc">
+<li style="list-style-type: inherit; color: #000000;">lines의 길이 = 3</li>
+<li style="list-style-type: inherit; color: #000000;">lines의 원소의 길이 = 2</li>
+<li style="list-style-type: inherit; color: #000000;">모든 선분은 길이가 1 이상입니다.</li>
+<li style="list-style-type: inherit; color: #000000;">lines의 원소는 [a, b] 형태이며, a, b는 각각 선분의 양 끝점 입니다.
+<ul style="list-style-type: disc; color: #000000;" data-ke-list-type="disc">
+<li style="list-style-type: inherit; color: #000000;">-100 &le; a &lt; b &le; 100</li>
+</ul>
+</li>
+</ul>
+<hr contenteditable="false" data-ke-type="horizontalRule" data-ke-style="style5" />
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">풀이(퍼왔습니다.)</p>
+<pre id="code_1684719968347" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>function solution(lines) {
+  var answer = 0;
+  let lineMap = new Array(200); // 제한 사항까지 고려해서 길이 200 
+  lineMap.fill(0); // 각 인덱스마다 0으로 채워넣기
+
+  for (let i = 0; i &lt; 3; i++) {
+    let left = lines[i][0];
+    let right = lines[i][1];  // 시작지점 끝지점 찾고
+
+    for (let j = left; j &lt; right; j++) {
+      lineMap[j + 100] += 1; // 미리 만들어둔 배열 해당 위치에다가 1씩 추가
+    }
+  }
+
+  for (let i in lineMap) {
+    if (lineMap[i] &gt; 1) {
+      answer += 1; // 배열 쭉 돌면서 1보다 큰 부분 찾아서 카운트
+    }
+  }
+
+  return answer;
+}</code></pre>
+<p data-ke-size="size16"><a href="https://velog.io/@me-hana/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-Javascript-%EA%B2%B9%EC%B9%98%EB%8A%94-%EC%84%A0%EB%B6%84%EC%9D%98-%EA%B8%B8%EC%9D%B4" target="_blank" rel="noopener">https://velog.io/@me-hana/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-Javascript-%EA%B2%B9%EC%B9%98%EB%8A%94-%EC%84%A0%EB%B6%84%EC%9D%98-%EA%B8%B8%EC%9D%B4</a></p>
+<figure id="og_1684722355541" contenteditable="false" data-ke-type="opengraph" data-ke-align="alignCenter" data-og-type="article" data-og-title="[프로그래머스 LV.0] (Javascript) 겹치는 선분의 길이" data-og-description="프로그래머스 - 겹치는 선분의 길이\-100&le;범위&le;100 안에 들어가게 될 선분들이 놓인 공간이 길이가 200인 배열이라고 생각하자.그니까 그림을 그려보면 이렇게 되는 거다 (겹친 부분은 주황색으" data-og-host="velog.io" data-og-source-url="https://velog.io/@me-hana/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-Javascript-%EA%B2%B9%EC%B9%98%EB%8A%94-%EC%84%A0%EB%B6%84%EC%9D%98-%EA%B8%B8%EC%9D%B4" data-og-url="https://velog.io/@me-hana/프로그래머스-LV.0-Javascript-겹치는-선분의-길이" data-og-image="https://scrap.kakaocdn.net/dn/lP0Nr/hySG7r8UOO/LwM63JttaI3jf29itVcbSK/img.png?width=950&amp;height=500&amp;face=0_0_950_500,https://scrap.kakaocdn.net/dn/ct7AJ0/hySHcmGwCi/xihaQfjiOguXy8tlUkIvu1/img.jpg?width=460&amp;height=460&amp;face=0_0_460_460,https://scrap.kakaocdn.net/dn/c9ukpS/hySG7eAoDf/lveRP1nImcj0m4mYSNVmkk/img.png?width=679&amp;height=241&amp;face=0_0_679_241"><a href="https://velog.io/@me-hana/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-Javascript-%EA%B2%B9%EC%B9%98%EB%8A%94-%EC%84%A0%EB%B6%84%EC%9D%98-%EA%B8%B8%EC%9D%B4" target="_blank" rel="noopener" data-source-url="https://velog.io/@me-hana/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-LV.0-Javascript-%EA%B2%B9%EC%B9%98%EB%8A%94-%EC%84%A0%EB%B6%84%EC%9D%98-%EA%B8%B8%EC%9D%B4">
+<div class="og-image" style="background-image: url('https://scrap.kakaocdn.net/dn/lP0Nr/hySG7r8UOO/LwM63JttaI3jf29itVcbSK/img.png?width=950&amp;height=500&amp;face=0_0_950_500,https://scrap.kakaocdn.net/dn/ct7AJ0/hySHcmGwCi/xihaQfjiOguXy8tlUkIvu1/img.jpg?width=460&amp;height=460&amp;face=0_0_460_460,https://scrap.kakaocdn.net/dn/c9ukpS/hySG7eAoDf/lveRP1nImcj0m4mYSNVmkk/img.png?width=679&amp;height=241&amp;face=0_0_679_241');">&nbsp;</div>
+<div class="og-text">
+<p class="og-title" data-ke-size="size16">[프로그래머스 LV.0] (Javascript) 겹치는 선분의 길이</p>
+<p class="og-desc" data-ke-size="size16">프로그래머스 - 겹치는 선분의 길이\-100&le;범위&le;100 안에 들어가게 될 선분들이 놓인 공간이 길이가 200인 배열이라고 생각하자.그니까 그림을 그려보면 이렇게 되는 거다 (겹친 부분은 주황색으</p>
+<p class="og-host" data-ke-size="size16">velog.io</p>
+</div>
+</a></figure>
+<p data-ke-size="size16">&nbsp;</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            #자바스크립트 #js #코테 #코딩테스트 #LV0 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

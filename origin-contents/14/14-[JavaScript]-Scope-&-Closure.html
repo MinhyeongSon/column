@@ -1,0 +1,113 @@
+
+<meta charset="utf-8">
+<html lang="ko">
+<head>
+    <link rel="stylesheet" type="text/css" href="./../style.css" />
+    <title>[JavaScript] Scope & Closure</title>
+</head>
+<body id="tt-body-page" class="">
+<div id="wrap" class="wrap-right">
+    <div id="container">
+        <main class="main ">
+            <div class="area-main">
+                <div class="area-view">
+                    <div class="article-header">
+                        <div class="inner-article-header">
+                            <div class="box-meta">
+                                <h2 class="title-article">[JavaScript] Scope & Closure</h2>
+                                <div class="box-info">
+                                    <p class="category">Dev/JavaScript</p>
+                                    <p class="date">2023-04-20 13:10:37</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="article-view">
+                        <div class="contents_style">
+                            <p><figure class="imageblock alignCenter" width="589" height="330" >
+    <span data-lightbox="lightbox">
+        <img src="./img/img.png" width="589" height="330"  />
+    </span>
+    <figcaption></figcaption>
+</figure></p>
+<p data-ke-size="size16">순서가&nbsp;조금&nbsp;잘못된&nbsp;것&nbsp;같긴한데,&nbsp;어쩔&nbsp;수&nbsp;없다고&nbsp;생각한다.&nbsp; <br />체계적으로&nbsp;공부를&nbsp;해서&nbsp;기초부터&nbsp;차근차근&nbsp;닦아올려가며&nbsp;일을&nbsp;하게&nbsp;된&nbsp;것이&nbsp;아니라 <br />당장&nbsp;오늘&nbsp;이&nbsp;코드를&nbsp;작성하지&nbsp;못하면&nbsp;큰일난다는&nbsp;생각으로&nbsp;언제나&nbsp;목에&nbsp;칼이&nbsp;들어온&nbsp;기분으로&nbsp; <br />코드를&nbsp;만들어가며&nbsp;체득하는&nbsp;신입&nbsp;SI&nbsp;개발자는&nbsp;이런&nbsp;체계적인&nbsp;용어?&nbsp;개념적인&nbsp;지식?&nbsp;그런거&nbsp;모르기&nbsp;때문에&nbsp; <br />아&nbsp;내가&nbsp;지금까지&nbsp;써온&nbsp;이런게&nbsp;이런&nbsp;이름이구나~&nbsp;라며&nbsp;깨닫기&nbsp;마련이다.&nbsp; <br /><br />오늘은&nbsp;이런&nbsp;식으로&nbsp;깨달은&nbsp;Scope&nbsp;와&nbsp;Closure&nbsp;기법에&nbsp;대한&nbsp;이야기를&nbsp;해보고자&nbsp;한다.&nbsp; <br /><br />1.&nbsp;Scope&nbsp;(유효범위) <br />Scope는&nbsp;유효범위를&nbsp;의미한다.&nbsp; <br />정의나&nbsp;설명을&nbsp;통해&nbsp;이야기하면&nbsp;누구나&nbsp;한번에&nbsp;이해하긴&nbsp;힘들다.&nbsp;하지만&nbsp;일단&nbsp;이런거다&nbsp;정도는&nbsp;알고&nbsp;있어야하니&nbsp;정리해보자. <br /><br />함수,&nbsp;변수를&nbsp;선언&nbsp;했을&nbsp;때&nbsp;그&nbsp;함수나&nbsp;변수를&nbsp;인지,&nbsp;사용할&nbsp;수&nbsp;있는&nbsp;범위&nbsp;라고&nbsp;생각하면&nbsp;될&nbsp;것&nbsp;같다.&nbsp; <br /><br />1)&nbsp;Scope의&nbsp;분류</p>
+<p data-ke-size="size16">&nbsp;</p>
+<pre id="code_1681962723526" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>const global = () =&gt; { 
+	const globalVar = ''; 
+    // 전역에서 선언하였으니 해당 변수는 이 global 함수 전역에서 사용가능한 전역 스코프를 가진다.
+	const localFunc = () =&gt; {
+		const localVar = '';
+        // localFunc 이라는 함수 내에서 선언한 이 변수는 이 함수내에서만 스코프를 가지고 사용할 수 있다.
+        console.log(localVar);
+        console.log(globalVar);
+	};
+    localFunc(); // local global 둘다 동일하게 정상적으로 출력
+    
+    console.log(localVar); // undefined
+    console.log(globalVar); // '' 로 출력
+};</code></pre>
+<p data-ke-size="size16"><br />&nbsp;Scope는 Global Scope, Local Scope 두가지로 나뉘어진다.&nbsp; <br /><br />Global&nbsp;Scope는&nbsp;스크립트&nbsp;전역에서&nbsp;어느&nbsp;곳에서나&nbsp;참조가&nbsp;가능하다.&nbsp; <br />Local&nbsp;Scope는&nbsp;정의된&nbsp;함수&nbsp;내에서만&nbsp;참조가&nbsp;가능하다.&nbsp;해당&nbsp;함수&nbsp;외부에서는&nbsp;참조가&nbsp;불가능하게&nbsp;된다.&nbsp; <br /><br />2)&nbsp;Scope의&nbsp;특징 <br />&nbsp;(1) 함수 단위의 유효범위 (function-level-scope) =&gt; 함수 내에서 선언되면 함수 코드블록 내에서만 유효하다.</p>
+<p data-ke-size="size16">(위 코드블럭 참조)<br />&nbsp;(2)&nbsp;변수명&nbsp;중복&nbsp;허용&nbsp;=&gt;&nbsp;전역에서&nbsp;선언하면&nbsp;어디서든&nbsp;쓸&nbsp;수&nbsp;있는&nbsp;Global&nbsp;Scope를&nbsp;가진다.<br />(위 코드 블럭 참조)<br />&nbsp;(3)&nbsp;암묵적&nbsp;선언&nbsp;=&gt;&nbsp;명시적으로&nbsp;변수&nbsp;앞에&nbsp;변수임을&nbsp;의미하는&nbsp;var를&nbsp;선언하지&nbsp;않으면&nbsp;암묵적으로&nbsp;전역이&nbsp;된다.</p>
+<pre id="code_1681962868576" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>const global = () =&gt; {
+
+	const localFunc = () =&gt; {
+		x = '';
+	}
+	console.log(x); // '' 출력
+}</code></pre>
+<p data-ke-size="size16"><br />&nbsp;(4)&nbsp;Lexial&nbsp;Scoping&nbsp;(Static&nbsp;Scoping)&nbsp;=&gt;&nbsp;함수가&nbsp;선언된&nbsp;시점에서&nbsp;유효범위를&nbsp;가진다.&nbsp;</p>
+<pre id="code_1681963196124" class="javascript" data-ke-language="javascript" data-ke-type="codeblock"><code>const local = () =&gt; {
+	let count = 0 
+    const localFunc = () =&gt; {
+    	count += 1
+    };
+    
+    return {
+    plus: localFunc(),
+    check: () =&gt; {console.log(count);}
+    }
+}
+
+const { plus, check } = local();</code></pre>
+<p data-ke-size="size16">이 코드를 보면서 생각해보면 local 이라는 함수는 이미 실행되어 소멸되어있다.&nbsp;</p>
+<p data-ke-size="size16">하지만 plus는 count라는 local 내의 global 변수를 기억하고 해당 변수의 값에 +1을 해줄 것이다.&nbsp;</p>
+<p data-ke-size="size16">또한 check 역시도 count 라는 변수의 값을 출력해줄 것이다.&nbsp;</p>
+<p data-ke-size="size16">즉, 해당 함수가 선언되어있던 상위 함수가 이미 실행되어 소멸한 상태라도 선언 시점의 Scope를 기억하고 있기 때문에&nbsp;</p>
+<p data-ke-size="size16">이 코드가 유효하게 실행될 수 있는 것이다.&nbsp;</p>
+<p data-ke-size="size16"><br />3)&nbsp;Scope&nbsp;Chain <br />사실&nbsp;앞선&nbsp;모든&nbsp;설명은&nbsp;이&nbsp;Scope&nbsp;Chain을&nbsp;설명하기&nbsp;위해서&nbsp;또,&nbsp;이&nbsp;Scope&nbsp;Chain을&nbsp;설명할&nbsp;수&nbsp;있어야&nbsp;Closure를&nbsp;설명할&nbsp;수&nbsp;있으니&nbsp;한거라고&nbsp;볼&nbsp;수&nbsp;있다.&nbsp; <br />Scope&nbsp;Chain은&nbsp;각&nbsp;함수마다&nbsp;가지고&nbsp;있는&nbsp;Scope를&nbsp;연결하는&nbsp;모습을&nbsp;보여주는&nbsp;것이라고&nbsp;생각하면&nbsp;된다.&nbsp;</p>
+<p data-ke-size="size16">React에서 Custom Hook을 만들어 본 사람이라면 Hook의 형태를 생각해보면 이해하기 좋을 것 같다.<br />말로&nbsp;설명하면&nbsp;정말&nbsp;와닿지&nbsp;않으니&nbsp;이건&nbsp;코드를&nbsp;통해&nbsp;들여다보는게&nbsp;좋을&nbsp;것&nbsp;같다.&nbsp;</p>
+<pre id="code_1681963505035" data-ke-language="javascript" data-ke-type="codeblock"><code>const local = () =&gt; {
+	let count = 0 
+    const localFunc = () =&gt; {
+    	count += 1
+    };
+    
+    return {
+    plus: localFunc(),
+    check: () =&gt; {console.log(count);}
+    }
+}
+
+const { plus, check } = local();</code></pre>
+<p data-ke-size="size16">위 의 코드 블럭을 한번 더 가져왔다. 사실 Hook이라면 앞에 use를 붙여주는 것이 규칙이지만&nbsp;</p>
+<p data-ke-size="size16">설명을 위해 한번 더 사용하는 것이니 이해해주길 바란다.&nbsp;</p>
+<p data-ke-size="size16">이 코드를 보면 Scope Chain을 이해할 수 있다.&nbsp;</p>
+<p data-ke-size="size16">localFunc은 상위 함수인 local의 global 변수를 기억하고 있고, 이를 통해 실행이 가능하다.&nbsp;</p>
+<p data-ke-size="size16">만일 local 함수역시 상위 함수에 포함 되어있고 해당 함수의 변수를 사용하고 있다면 또 상위 함수의 변수를 기억하게 될 것이다.&nbsp;</p>
+<p data-ke-size="size16">이렇게 이어져 나가는 것을 Scope Chain 으로 이해하면 될 것 같다.&nbsp;</p>
+<p data-ke-size="size16"><br />2.&nbsp;Closure&nbsp;</p>
+<p data-ke-size="size16">이미 앞에서 다 설명해버렸긴 한데 다시 정리해서 설명해보겠다.&nbsp;<br />Closure 기법은 Scope Chain 개념, Lexial Scoping 이라는 특징을 통해 각 함수가 자신을 선언 했을 때의 Scope를 기억한다는 점을 이용한 기법이라고 생각하면 된다. 즉, 앞에서 코드 블럭에 작성한 코드들이 이 Closure를 사용한 코드들이라고 보면 된다.<br />함수는 실행되면 자연히 소멸한다. 헌데 앞선 이 특징들을 활용하면 특정 함수를 실행할 때 이미 소멸해버린 상위 함수 내에서 선언된 변수를 기억하고 사용할 수 있게 된다. 이것이 Closure 기법이다.&nbsp;<br />&nbsp;&nbsp; <br />&nbsp;</p>
+                        </div>
+                        <br/>
+                        <div class="tags">
+                            #javascript #closure #Stack #scope 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
