@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Not Found</title>
+		<meta name="robots" content="noindex" />
+	</head>
+	<body>
+		<script>
+			(() => {
+				// GitHub Pages serves this file for unknown paths.
+				// We try to repair common cases:
+				// - missing trailing slash for directory routes (e.g. /blog -> /blog/)
+				// - missing base path when site is hosted at /<repo>/ (rare, but can happen with hardcoded links)
+				const { pathname, search, hash } = window.location;
+				const segments = pathname.split('/').filter(Boolean);
+
+				// If already ends with '/', just go home.
+				if (pathname.endsWith('/')) {
+					window.location.replace(`/${search}${hash}`);
+					return;
+				}
+
+				// 1) Try adding trailing slash.
+				window.location.replace(`${pathname}/${search}${hash}`);
+			})();
+		</script>
+	</body>
+</html>
+

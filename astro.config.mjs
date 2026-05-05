@@ -15,5 +15,6 @@ const shouldInferBase = !customSiteUrl && repositoryName && !repositoryName.ends
 export default defineConfig({
 	site: customSiteUrl ?? inferredSiteUrl,
 	base: process.env.PUBLIC_BASE_PATH ?? (shouldInferBase ? `/${repositoryName}` : undefined),
+	trailingSlash: 'always',
 	integrations: [mdx(), sitemap()],
 });
